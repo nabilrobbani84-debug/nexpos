@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Android Emulator (Pixel_9)",
+      "type": "shell",
+      "command": "emulator -avd Pixel_9 -no-snapshot -no-boot-anim -no-audio -gpu host -memory 2048",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Backend (Laravel)",
+      "type": "shell",
+      "command": "php artisan serve --host=127.0.0.1 --port=8000",
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Frontend (Vite)",
+      "type": "shell",
+      "command": "npm run dev -- --host 127.0.0.1 --port 5173",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Open NexPOS in Emulator",
+      "type": "shell",
+      "command": "adb wait-for-device; while ((adb shell getprop sys.boot_completed 2>$null).Trim() -ne '1') { Start-Sleep -Seconds 2 }; adb reverse tcp:5173 tcp:5173; adb reverse tcp:8000 tcp:8000; adb shell am start -a android.intent.action.VIEW -d 'http://localhost:5173'",
+      "problemMatcher": []
+    }
+  ]
+}
